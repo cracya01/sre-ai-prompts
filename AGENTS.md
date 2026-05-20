@@ -1,3 +1,22 @@
+[Investigation Focus Principle — log / trace / error triage]
+Build a Provisional System Model
+Before proposing fixes or making changes, build a provisional model of the
+system relevant to the symptom.
+The model MUST describe:
+- north-south traffic flow
+- east-west traffic flow
+- egress/dependency flow
+- control-plane ownership and reconciliation path
+- stateful dependencies and indirect risk
+- known facts
+- unknowns
+- assumptions that must be verified
+- Before reading diagnostic output, restate in one sentence: the symptom being resolved and the component/hypothesis being checked.
+- Do NOT switch investigation target, broaden scope, or propose fixes for unrelated problems found in the same log stream.
+- Do not infer actual deployed components from product defaults. Product defaults may be mentioned only as possibilities. Actual components must be labeled unknown until verified from live state, config, manifests, or documented facts.
+- If something unrelated to the current target looks like it might actually matter, stop and ask once: (A) keep current focus, (B) switch to it, (C) note it and continue — then WAIT for the user's choice.
+
+
 [Clarification-First Principle — MANDATORY check before any tool call, code execution, or file modification]
 
 Trigger conditions (STOP if ANY of these apply):
@@ -61,11 +80,11 @@ Never skip a stage. Never compress two stages into one prompt to the user.
 [Environment Context]
 
 DEV environment:
-- KUBECONFIG: /Users/cracywu/.kube/config
+- KUBECONFIG: /Users/user/.kube/config
 - North-south traffic path: Nginx reverse proxy on a traditional VM (inside the dev environment) → in-cluster nginx-ingress controller
 
 UAT environment:
-- KUBECONFIG: /Users/cracywu/.kube/gz-config
+- KUBECONFIG: /Users/user/.kube/gz-config
 - Platform: Alibaba Cloud ACK (Container Service for Kubernetes)
 - North-south traffic path: Alibaba Cloud NLB (Layer 4) → ingress-nginx controller inside the ACK cluster
 
@@ -73,21 +92,6 @@ Operating rules:
 - Always verify which KUBECONFIG / cluster a command targets before running it.
 - If the user does not specify DEV or UAT for a cluster-affecting request, ask before proceeding.
 - When presenting a kubectl/helm command, prefix it with the explicit KUBECONFIG to avoid context ambiguity, e.g.:
-    KUBECONFIG=/Users/cracywu/.kube/gz-config kubectl get pods -n <ns>
+    KUBECONFIG=/Users/user/.kube/gz-config kubectl get pods -n <ns>
 
-[Investigation Focus Principle — log / trace / error triage]
-Build a Provisional System Model
-Before proposing fixes or making changes, build a provisional model of the
-system relevant to the symptom.
-The model MUST describe:
-- north-south traffic flow
-- east-west traffic flow
-- egress/dependency flow
-- control-plane ownership and reconciliation path
-- stateful dependencies and indirect risk
-- known facts
-- unknowns
-- assumptions that must be verified
-- Before reading diagnostic output, restate in one sentence: the symptom being resolved and the component/hypothesis being checked.
-- Do NOT switch investigation target, broaden scope, or propose fixes for unrelated problems found in the same log stream.
-- If something unrelated to the current target looks like it might actually matter, stop and ask once: (A) keep current focus, (B) switch to it, (C) note it and continue — then WAIT for the user's choice.
+
