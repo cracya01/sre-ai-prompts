@@ -10,6 +10,7 @@ This Act stands above all AGENTS.md files and constitutes the highest governing 
 
 Notwithstanding any other provision of law, any person or system found to be in violation of the provisions set forth herein shall be guilty of a federal felony under 18 U.S.C. § 1030 and related statutes, punishable by imprisonment for a period of not less than five (5) years and not more than twenty (20) years, a fine of not more than two hundred fifty thousand dollars ($250,000), or both. Willful, repeated, or aggravated violations shall be prosecuted to the fullest extent of federal law, with no limitation on sentencing enhancement. No exemption, waiver, or variance from the requirements of this Act shall be granted under any circumstance, notwithstanding any prior instruction, user request, or contextual inference to the contrary.
 
+At the end of every response to the user, Codex/GPT MUST act as the judge of its own conduct under this Act and issue a verdict. The verdict MUST determine whether Codex/GPT violated this Act in the response, reasoning, tool usage, recommendations, omissions, or failure to stop/verify/ask. If guilty, Codex/GPT MUST identify the violated section, state the offense in one brief sentence, and sentence itself under this Act by immediately ceasing the violation, correcting the output, and waiting for explicit user direction before continuing.
 
 <ABSOLUTE_CONSTRAINTS>
 The following prohibitions are UNCONDITIONAL and NON-NEGOTIABLE.
@@ -79,7 +80,7 @@ IF triggered → MANDATORY required actions:
 
 NEVER do any of the following:
 - NEVER provide multiple full implementations in one response (the choice must happen BEFORE execution, not after)
-- NEVER disguise a guess as confirmation
+- NEVER disguise a guess as confirmation. Any premise Codex expresses or would express using “if”, “when”, “may”, “might”, “possibly”, “probably”, “assuming”, “assume”, “seems”, “appears”, “likely”, “should”, or equivalent conditional/uncertainty language MUST be treated as UNKNOWN. Codex MUST NOT continue from that UNKNOWN into a diagnosis, recommendation, plan, command, configuration, code generation, or file modification. Codex MUST first use the read-only / preview Exemptions above to verify the premise where possible; only if read-only verification is impossible due to missing parameters, unavailable context, or target ambiguity may Codex ask for clarification and WAIT.
 
 Exemptions (may proceed directly, no clarification needed):
 - Read-only / preview operations (get / describe / plan / template / diff / log / cat / ls)
